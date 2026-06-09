@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — PROJECT NYXA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Chivo+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/nyxa.css">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main class="shell">
+
+  <!-- HERO -->
+  <section class="hero hero--side">
+    <div class="hero__frame">
+      <h1 class="hero__h" aria-label="Contact"><span class="ln">Contact</span></h1>
+      <img class="hfig hfig--main" src="assets/img/figures/cut_look1.png" alt="PROJECT NYXA">
+      <p class="hero__t hero__t--bl reveal" data-d="2">
+        <span class="lbl">Get in touch</span>
+        Press, wholesale, support — or just to talk. We answer fast, after dark.
+      </p>
+      <p class="hero__t hero__t--br reveal" data-d="3">
+        <span class="lbl">00:00 · Night division</span>
+        hello@projectnyxa.com
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT GRID -->
+  <section class="pad-sm wrap">
+    <div class="contact-grid">
+      <form class="reveal" onsubmit="this.querySelectorAll('input,textarea').forEach(function(f){f.value='';});this.querySelector('button').textContent='Sent ✦';return false;">
+        <p class="kicker" style="margin-bottom:18px">Send a message</p>
+        <div class="field"><label>Name</label><input type="text" required></div>
+        <div class="field"><label>Email</label><input type="email" required></div>
+        <div class="field"><label>Subject</label><input type="text"></div>
+        <div class="field"><label>Message</label><textarea rows="5"></textarea></div>
+        <button class="btn btn--solid" type="submit">Send message</button>
+      </form>
+
+      <div class="reveal" data-d="1">
+        <div class="addr">
+          <h5>Press</h5>
+          <p>For features, samples and collaborations.<br>press@projectnyxa.com</p>
+        </div>
+        <div class="addr">
+          <h5>Sales / Wholesale</h5>
+          <p>Stockist &amp; wholesale enquiries.<br>showroom@projectnyxa.com</p>
+        </div>
+        <div class="addr">
+          <h5>Head Office</h5>
+          <p>Project Nyxa™<br>Night Division · Studio 01<br>Seoul → London → New York</p>
+        </div>
+        <div class="addr">
+          <h5>Follow</h5>
+          <p style="font-family:var(--mono)"></p>
+          <div class="chips" style="margin-top:4px"><span class="chip">IG @projectnyxa</span><span class="chip">TikTok</span><span class="chip">Pinterest</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="pad-sm wrap">
+    <div class="sec-head reveal" style="margin-bottom:14px"><div><p class="kicker">Answers</p><h2 class="display h-md" style="margin-top:8px">Frequently asked</h2></div></div>
+    <div class="faq reveal" data-d="1">
+      <details open><summary>Why is it made to order?<span class="pm">–</span></summary><p>Because we don't mass-produce the night. Every set is built <em>after</em> you claim it — numbered, never overproduced, never landfill. Your piece is cut and dispatched within ~2 weeks of the 00:00 drop. When the drop closes, that run is gone for good.</p></details>
+      <details><summary>What does shipping cost?<span class="pm">+</span></summary><p><strong>Free worldwide shipping — always, we cover it.</strong> From the void to the floor, anywhere. You'll get tracking the moment your set moves.</p></details>
+      <details><summary>Returns &amp; exchanges?<span class="pm">+</span></summary><p>14-night returns. Wear it after dark; if it isn't yours, send it back within 14 days for a refund or exchange. Return shipping is covered by you. Made-to-order, so we ask you to check the fit guide before you clock in.</p></details>
+      <details><summary>How do the sets fit?<span class="pm">+</span></summary><p>Designed on women, cut for a tactical silhouette — structured on top, room to move below. Sizes XS–XL. Between sizes, size down for a sharper line.</p></details>
+      <details><summary>What's it built from?<span class="pm">+</span></summary><p>A true 260 GSM heavyweight twill, garment-dyed oxblood, with D-rings and hardware that actually hold. Built to survive the night, not one weekend.</p></details>
+    </div>
+  </section>
+
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/nyxa.js"></script>
+</body>
+</html>

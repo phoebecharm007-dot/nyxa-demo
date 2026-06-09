@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYXA — The 00:00 Edit · Campaign</title>
+<meta name="description" content="Tactical Street-Luxe for the hour the world isn't watching. The 00:00 Set — engineered, not sewn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Chivo+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NYXA — CAMPAIGN · WebGL cinematic cylinder (Codrops Demo 1 port)
+   Pure-white edition. Mobile-first.
+   ============================================================ */
+:root{
+  --paper:#FFFFFF; --paper-2:#F7F7F5; --paper-3:#EEEDE9;
+  --ink:#101012; --ink-2:#3b3b40; --ash:#8a887f;
+  --line:#E6E5E1; --line-2:#D7D6D1;
+  --burgundy:#7A2238; --burgundy-br:#9C2E49;
+  --maxw:1340px; --gutter:20px; --header-h:60px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Archivo',sans-serif; --sans:'Archivo',sans-serif; --mono:'Chivo Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--burgundy);color:#fff}
+
+/* film grain (neutral, desaturated, very light) */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");}
+.shell{position:relative;z-index:1}
+
+/* ---------- type ---------- */
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.30em;text-transform:uppercase;color:var(--burgundy)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ash)}
+.tnum{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lead{font-size:clamp(15px,2.3vw,18px);color:var(--ink-2);max-width:54ch}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.pad{padding-block:clamp(64px,12vw,140px)}
+.pad-sm{padding-block:clamp(40px,8vw,84px)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;padding:15px 26px;border:1px solid var(--ink);color:var(--ink);background:transparent;
+  transition:.4s var(--ease);position:relative;overflow:hidden;white-space:nowrap}
+.btn::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:.45s var(--ease);z-index:-1}
+.btn:hover{color:var(--paper)} .btn:hover::after{transform:translateY(0)}
+.btn--solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn--solid::after{background:var(--burgundy)} .btn--solid:hover{color:#fff}
+.link-u{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px;transition:.3s;white-space:nowrap}
+.link-u:hover{color:var(--burgundy);border-color:var(--burgundy)}
+
+/* ---------- Ξ mark ---------- */
+.xi{display:inline-block;width:.92em;height:.74em;vertical-align:-.02em}
+.xi rect{fill:currentColor}.xi .bar{fill:var(--burgundy)}
+
+/* ---------- header ---------- */
+.cnav{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--header-h);display:flex;align-items:center;
+  transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.cnav.solid{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.1) blur(10px);border-color:var(--line)}
+.cnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;letter-spacing:.02em;font-size:18px;text-transform:uppercase}
+.brand .xi{font-size:18px;color:var(--ink)}
+.cnav__right{display:flex;align-items:center;gap:16px}
+.cnav__clock{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ash);display:none}
+@media(min-width:560px){.cnav__clock{display:inline}}
+.cnav .btn{padding:10px 16px}
+
+/* ---------- intro ---------- */
+.intro{padding-top:calc(var(--header-h) + clamp(26px,8vw,70px));padding-bottom:clamp(20px,5vw,44px)}
+.intro__k{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.intro h1{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:.9;text-transform:uppercase;
+  font-size:clamp(40px,11.5vw,140px);margin:18px 0 0}
+.intro h1 .o{color:var(--burgundy)}
+.intro__sub{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between;margin-top:22px}
+.intro__cue{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);
+  display:inline-flex;align-items:center;gap:8px}
+.intro__cue .ar{display:inline-block;animation:bob 1.8s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.intro__cue .ar{animation:none}}
+
+/* ============================================================
+   THE CYLINDER  (WebGL — pinned canvas + scroll spacer + text beats)
+   ============================================================ */
+.cyl{position:relative;background:var(--paper)}
+.cyl__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--paper)}
+.cyl__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.cyl__spacer{height:120svh}
+
+/* text beats (occasion copy) */
+/* text auto-inverts against whatever frame is behind it (reference technique) → always legible.
+   NB: no z-index here, so the layer shares the pin's stacking context and `difference` blends
+   against the canvas (a z-index would isolate it and the blend would do nothing). */
+.cyl__texts{position:absolute;inset:0;pointer-events:none;mix-blend-mode:difference}
+.cyl__t{position:absolute;opacity:0;will-change:opacity;width:min(92vw,760px);left:50%;transform:translateX(-50%);text-align:center}
+.cyl__t[data-pos="top"]{top:calc(var(--header-h) + 5vh)}
+.cyl__t[data-pos="center"]{top:50%;transform:translate(-50%,-50%)}
+.cyl__t[data-pos="bottom"]{bottom:13vh}
+.cyl__t .ck{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.cyl__t h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.9;
+  font-size:clamp(34px,7.4vw,86px);color:#fff}
+.cyl__t h2 .o{color:#fff}
+.cyl__t p{font-family:var(--display);font-weight:600;font-size:clamp(15px,2.4vw,22px);color:#fff;margin-top:12px;letter-spacing:.01em}
+
+/* HUD: scroll hint, progress, skip */
+.cyl__hud{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:0 var(--gutter) calc(16px + env(safe-area-inset-bottom));
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.cyl__hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ash);
+  display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.cyl__hint .ar{animation:bob 1.8s var(--ease) infinite}
+@media (prefers-reduced-motion:reduce){.cyl__hint .ar{animation:none}}
+.cyl__skip{pointer-events:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);border-bottom:1px solid var(--ink-2);padding-bottom:3px;transition:.3s}
+.cyl__skip:hover{color:var(--burgundy);border-color:var(--burgundy)}
+.cyl__bar{position:absolute;left:var(--gutter);right:var(--gutter);bottom:8px;height:2px;background:var(--line-2)}
+.cyl__bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--burgundy)}
+
+/* debug: ?solo=1 isolates the cylinder full-viewport (verification/capture) */
+body.cyl-solo .cnav,body.cyl-solo .intro,body.cyl-solo .proof,body.cyl-solo .offer,body.cyl-solo .foot{display:none!important}
+body.cyl-solo .cyl__spacer{display:none}
+
+/* flat fallback (reduced-motion / no-WebGL / ?flat=1) */
+.cyl__flat{display:none}
+.cyl.is-flat .cyl__pin,.cyl.is-flat .cyl__spacer{display:none}
+.cyl.is-flat .cyl__flat{display:block;padding-block:clamp(24px,5vw,56px)}
+.cyl__flat .fhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.cyl__flat .fhead h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;font-size:clamp(28px,6vw,56px)}
+.cyl__flat .fhead h2 .o{color:var(--burgundy)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:720px){.fgrid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:1040px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.fgrid figure{margin:0;background:var(--paper-3);overflow:hidden;position:relative}
+.fgrid img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease);display:block}
+.fgrid figure:hover img{transform:scale(1.04)}
+.fgrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+/* "view the looks" button (in the cylinder HUD) */
+.cyl__viewall{pointer-events:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);border:1px solid var(--ink);padding:9px 14px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);
+  transition:.3s var(--ease);display:inline-flex;align-items:center}
+.cyl__viewall:hover{background:var(--ink);color:var(--paper)}
+
+/* ============================================================
+   LIGHTBOX — full-bleed horizontal SLIDER (matches the reference:
+   drag/slide through full-height images + a thumbnail filmstrip)
+   ============================================================ */
+.lb{position:fixed;inset:0;z-index:200;display:grid;background:var(--paper);
+  grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .4s cubic-bezier(.16,1,.3,1),visibility 0s linear .4s}
+.lb.is-open{opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .4s cubic-bezier(.16,1,.3,1),visibility 0s}
+/* staged reveal — overlay fades, image expands in, filmstrip rises */
+.lb__bar,.lb__view,.lb__foot{transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.lb:not(.is-open) .lb__bar{opacity:0;transform:translateY(-12px)}
+.lb:not(.is-open) .lb__view{opacity:0;transform:scale(1.05)}
+.lb:not(.is-open) .lb__foot{opacity:0;transform:translateY(16px)}
+.lb.is-open .lb__view{transition-delay:.02s}
+.lb.is-open .lb__foot{transition-delay:.08s}
+
+.lb__bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--gutter)}
+.lb__tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ash)}
+.lb__tag b{color:var(--burgundy);font-weight:500}
+.lb__x{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--ink);padding:9px 14px;transition:.3s var(--ease)}
+.lb__x:hover{background:var(--ink);color:var(--paper)}
+
+/* the sliding viewport + horizontal track of full-height slides */
+.lb__view{position:relative;overflow:hidden;min-height:0;cursor:grab;touch-action:pan-y}
+.lb__view.is-drag{cursor:grabbing}
+.lb__track{display:flex;align-items:center;gap:clamp(16px,3vw,46px);height:100%;will-change:transform;
+  transform:translateX(0);transition:transform .72s cubic-bezier(.16,1,.3,1)}
+.lb__track.no-anim{transition:none}
+.lb__slide{flex:0 0 auto;aspect-ratio:16/10;height:min(84vh,57vw);overflow:hidden;background:var(--paper-3)}
+.lb__slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;
+  box-shadow:0 30px 70px -38px rgba(20,12,16,.5);opacity:.4;transition:opacity .5s var(--ease)}
+.lb__slide.is-on img{opacity:1}
+
+/* small occasion caption, overlaid bottom-left */
+.lb__cap{position:absolute;left:var(--gutter);bottom:14px;z-index:3;pointer-events:none;max-width:min(80vw,440px);
+  transition:opacity .32s var(--ease),transform .32s var(--ease)}
+.lb__cap.is-swap{opacity:0;transform:translateY(8px)}
+.lb__k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--burgundy);margin-bottom:5px}
+.lb__l{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(17px,2.4vw,26px);color:var(--ink);line-height:1;
+  text-shadow:0 1px 0 rgba(255,255,255,.7),0 0 18px rgba(255,255,255,.9)}
+
+/* edge arrows — secondary to drag + filmstrip */
+.lb__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);backdrop-filter:blur(5px);transition:.3s var(--ease)}
+.lb__nav:hover{background:var(--ink);color:var(--paper)}
+.lb__prev{left:10px}.lb__next{right:10px}
+@media(min-width:720px){.lb__prev{left:22px}.lb__next{right:22px}}
+
+.lb__foot{padding:12px var(--gutter) calc(14px + env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.lb__thumbs{display:flex;gap:7px;overflow-x:auto;min-width:0;flex:1 1 200px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.lb__thumb{flex:0 0 auto;width:48px;height:58px;border:0;padding:0;opacity:.5;transition:.3s var(--ease);overflow:hidden;background:var(--paper-3)}
+.lb__thumb img{width:100%;height:100%;object-fit:cover}
+.lb__thumb:hover{opacity:.85}
+.lb__thumb.is-on{opacity:1;outline:2px solid var(--burgundy);outline-offset:-2px}
+.lb__cta{white-space:nowrap}
+
+/* ============================================================ PROOF ============================================================ */
+.proof{border-top:1px solid var(--line)}
+.proof__head{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;justify-content:space-between}
+.proof h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.92;
+  font-size:clamp(32px,7vw,76px)}
+.proof h2 .o{color:var(--burgundy)}
+.proof__grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);margin-top:clamp(28px,5vw,48px);border:1px solid var(--line)}
+@media(min-width:620px){.proof__grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.proof__grid{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--paper);padding:clamp(22px,3vw,34px);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:background .35s}
+.tile:hover{background:var(--paper-2)}
+.tile__n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ash)}
+.tile__t{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(20px,3.4vw,27px);line-height:1}
+.tile__t .o{color:var(--burgundy)}
+.tile__d{font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:8px}
+
+/* ============================================================ OFFER ============================================================ */
+.offer{border-top:1px solid var(--line);background:var(--paper-2)}
+.offer__card{max-width:760px;margin-inline:auto;text-align:center;border:1px solid var(--ink);background:var(--paper);
+  padding:clamp(30px,6vw,64px) clamp(22px,5vw,56px);position:relative}
+.offer__card::before{content:"00:00";position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:var(--ash)}
+.offer .eyebrow{display:block;margin-top:6px}
+.offer h2{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;
+  font-size:clamp(40px,11vw,104px);margin:12px 0 4px}
+.offer h2 .o{color:var(--burgundy)}
+.offer__price{display:inline-flex;align-items:baseline;gap:14px;margin:14px 0 4px;font-family:var(--mono)}
+.offer__price .was{color:var(--ash);text-decoration:line-through;font-size:clamp(16px,3vw,20px)}
+.offer__price .now{color:var(--ink);font-size:clamp(34px,8vw,56px);font-weight:500;letter-spacing:-.01em}
+.offer__stack{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;margin:22px auto 4px;max-width:640px}
+.offer__stack li{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;display:inline-flex;gap:8px;align-items:center}
+.offer__stack li b{color:var(--burgundy);font-weight:500}
+.offer__risk{color:var(--ink-2);font-size:14px;margin:20px auto 28px;max-width:48ch}
+.offer__cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.offer .btn{padding:17px 34px}
+
+/* ============================================================ FOOTER ============================================================ */
+.foot{border-top:1px solid var(--line);background:var(--paper)}
+.foot__top{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.foot__word{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;
+  font-size:clamp(22px,4.4vw,40px);max-width:18ch}
+.foot__word .o{color:var(--burgundy)}
+.foot__links{display:flex;flex-wrap:wrap;gap:14px 22px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.foot__links a:hover{color:var(--burgundy)}
+.foot__btm{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;margin-top:clamp(26px,5vw,46px);
+  padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ===================== HEADER ===================== -->
+<header class="cnav" id="cnav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="NYXA home">
+      <svg class="xi" viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="0" width="26" height="4"/><rect class="bar" x="5" y="8" width="16" height="4"/><rect x="0" y="16" width="26" height="4"/></svg>
+      NYXA
+    </a>
+    <div class="cnav__right">
+      <span class="cnav__clock tnum" id="clock">00:00</span>
+      <a class="btn btn--solid" href="shop.html">Clock in</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro wrap">
+    <div class="intro__k">
+      <span class="kicker">Campaign — The 00:00 Edit</span>
+      <span class="eyebrow">12 Looks · Oxblood Set</span>
+    </div>
+    <h1>Dressed for the hour<br>the world <span class="o">isn't watching.</span></h1>
+    <div class="intro__sub">
+      <p class="lead">One engineered set — 260&nbsp;GSM, cargo panels, real belts. Built to outlast the set, not rip by 2am. Scroll into the edit.</p>
+      <span class="intro__cue">Scroll the edit <span class="ar">↓</span></span>
+    </div>
+  </section>
+
+  <!-- ===================== CYLINDER ===================== -->
+  <section class="cyl" id="edit" data-cyl aria-label="Campaign cylinder — scroll to travel through the edit">
+    <div class="cyl__pin">
+      <canvas class="cyl__canvas" id="cylCanvas" aria-hidden="true"></canvas>
+
+      <div class="cyl__texts">
+        <div class="cyl__t" data-pos="top">
+          <span class="ck">Warehouse · 00:00</span>
+          <h2>Built to outlast <span class="o">the set.</span></h2>
+          <p>260 GSM. Engineered in Sialkot, not sewn in a sweatshop.</p>
+        </div>
+        <div class="cyl__t" data-pos="center">
+          <span class="ck">The function</span>
+          <h2>Bold outside. <span class="o">Built underneath.</span></h2>
+          <p>Cargo panels, real belts, heavy stretch — it holds her.</p>
+        </div>
+        <div class="cyl__t" data-pos="center">
+          <span class="ck">After-dark</span>
+          <h2>You came for <span class="o">the night.</span></h2>
+          <p>Not swimwear. Not streetwear. The category we built.</p>
+        </div>
+        <div class="cyl__t" data-pos="bottom">
+          <span class="ck">The 00:00 Set — $199</span>
+          <h2>One kit. <span class="o">Every night that matters.</span></h2>
+          <p>Clock in below.</p>
+        </div>
+      </div>
+
+      <div class="cyl__hud">
+        <button class="cyl__viewall" id="cylViewAll" type="button" aria-haspopup="dialog">&#8862;&nbsp; View the 12 looks</button>
+        <a class="cyl__skip" href="#offer">Clock in — $199 →</a>
+      </div>
+      <div class="cyl__bar"><i id="cylBar"></i></div>
+    </div>
+
+    <div class="cyl__spacer"></div>
+
+    <!-- fallback gallery (reduced-motion / no-WebGL / ?flat=1) -->
+    <div class="cyl__flat wrap">
+      <div class="fhead">
+        <h2>The 00:00 <span class="o">Edit</span></h2>
+        <a class="link-u" href="shop.html">Shop the set &#8599;</a>
+      </div>
+      <div class="fgrid" id="cylFlat"></div>
+    </div>
+
+    <!-- LIGHTBOX: view each of the 12 looks properly (built/wired in JS) -->
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Campaign looks" aria-hidden="true">
+      <div class="lb__bar">
+        <span class="lb__tag">The 00:00 Edit — <b id="lbIdx">01</b>/12</span>
+        <button class="lb__x" id="lbClose" type="button" aria-label="Close looks">Close &#10005;</button>
+      </div>
+      <div class="lb__view" id="lbView">
+        <div class="lb__track" id="lbTrack"></div>
+        <div class="lb__cap"><span class="lb__k" id="lbK"></span><span class="lb__l" id="lbL"></span></div>
+        <button class="lb__nav lb__prev" id="lbPrev" type="button" aria-label="Previous look">&larr;</button>
+        <button class="lb__nav lb__next" id="lbNext" type="button" aria-label="Next look">&rarr;</button>
+      </div>
+      <div class="lb__foot">
+        <div class="lb__thumbs" id="lbThumbs" role="tablist" aria-label="All looks"></div>
+        <a class="btn btn--solid lb__cta" href="shop.html">Clock in — $199 &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF ===================== -->
+  <section class="proof pad" id="proof">
+    <div class="wrap">
+      <div class="proof__head">
+        <h2>Engineered,<br><span class="o">not sewn.</span></h2>
+        <a class="link-u" href="about.html">The Sialkot standard &#8599;</a>
+      </div>
+      <div class="proof__grid">
+        <div class="tile"><span class="tile__n">01 / Fabric</span><div><div class="tile__t">260 <span class="o">GSM</span></div><p class="tile__d">Cotton / poly / spandex with real structural integrity. Holds its shape — and holds her.</p></div></div>
+        <div class="tile"><span class="tile__n">02 / Origin</span><div><div class="tile__t">Made in <span class="o">Sialkot</span></div><p class="tile__d">Built by athletic-gear specialists who engineer high-stress sporting goods — not a fast-fashion line.</p></div></div>
+        <div class="tile"><span class="tile__n">03 / Build</span><div><div class="tile__t">Tactical <span class="o">build</span></div><p class="tile__d">Cargo panels, real belts, heavy stretch. Made to move, stretch and endure the whole night.</p></div></div>
+        <div class="tile"><span class="tile__n">04 / Drop</span><div><div class="tile__t">Numbered <span class="o">00:00</span></div><p class="tile__d">Limited runs, made to order, dropped at midnight. When it's gone, it's gone.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OFFER ===================== -->
+  <section class="offer pad" id="offer">
+    <div class="wrap">
+      <div class="offer__card">
+        <span class="eyebrow">The offer</span>
+        <h2>The 00:00 <span class="o">Set</span></h2>
+        <div class="offer__price"><span class="was tnum">$243</span><span class="now tnum">$199</span></div>
+        <ul class="offer__stack">
+          <li><b>✓</b> Numbered &amp; made to order</li>
+          <li><b>✓</b> Free worldwide shipping</li>
+          <li><b>✓</b> 14-night returns</li>
+          <li><b>✓</b> Engineered in Sialkot</li>
+        </ul>
+        <p class="offer__risk">Walk in at 1am as the most assembled person in the room. Wear it out — if it's not you, send it back inside 14 nights. The risk is ours.</p>
+        <div class="offer__cta">
+          <a class="btn btn--solid" href="shop.html">Clock in &rarr;</a>
+          <a class="btn" href="lookbook.html">Claim the night</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="foot pad-sm">
+    <div class="wrap">
+      <div class="foot__top">
+        <p class="foot__word">Tactical Street-Luxe for the hour the world <span class="o">isn't watching.</span></p>
+        <nav class="foot__links">
+          <a href="shop.html">Shop</a><a href="lookbook.html">Lookbook</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <div class="foot__btm">
+        <span>© NYXA 2026 · ΝΥΞ</span>
+        <span>00:00 — Clock in.</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+</div>
+
+<!-- clock + header (runs immediately, no deps) -->
+<script>
+(function(){
+  var el=document.getElementById('clock');
+  if(el){function t(){var d=new Date();el.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}t();setInterval(t,15000);}
+  var nav=document.getElementById('cnav');
+  function s(){ if(nav) nav.classList.toggle('solid',window.scrollY>20); }
+  s(); window.addEventListener('scroll',s,{passive:true});
+})();
+</script>
+
+<!-- GSAP (free): core + ScrollTrigger + CustomEase — deferred so they never block initial render -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+
+<!-- OGL via esm.sh -->
+<script type="importmap">{"imports":{"ogl":"https://esm.sh/ogl@1.0.11"}}</script>
+
+<script type="module">
+/* OGL is lazy-imported only when the section approaches the viewport (kept out of the initial page load) */
+
+const IMAGES = Array.from({length:12}, (_,i)=>`assets/img/campaign/cyl/lifestyle/cyl-${String(i+1).padStart(2,'0')}.webp`);
+/* the lightbox uses larger 16:10 full-bleed crops (the cylinder keeps the square atlas) */
+const LB_IMAGES = Array.from({length:12}, (_,i)=>`assets/img/campaign/lookbook/look-${String(i+1).padStart(2,'0')}.webp`);
+/* one occasion caption per look (used by the lightbox + flat gallery) */
+const CAPTIONS = [
+  {k:"Behind the decks", l:"Built to outlast the set."},
+  {k:"Warehouse rave",   l:"Sweat-through. Strobe-proof. 260 GSM."},
+  {k:"The function",      l:"Bold outside. Built underneath."},
+  {k:"After-hours",       l:"Still sharp at 4am."},
+  {k:"The walk-in",       l:"Own the room at 1am."},
+  {k:"2am",               l:"You came for the night, not the brunch."},
+  {k:"The green room",    l:"Engineered, not sewn."},
+  {k:"Front row",         l:"The reason the photos look expensive."},
+  {k:"The arrival",       l:"Pull up. Don't blend in."},
+  {k:"The after-party",   l:"Cargo panels, real belts — it holds her."},
+  {k:"Off-duty",          l:"Wear what survives."},
+  {k:"00:00",             l:"The hour you clock in."}
+];
+
+const section = document.querySelector('[data-cyl]');
+if(/[?&]solo=1/.test(location.search||'')) document.body.classList.add('cyl-solo');
+const pin     = section.querySelector('.cyl__pin');
+const canvas  = document.getElementById('cylCanvas');
+const texts   = Array.from(section.querySelectorAll('.cyl__t'));
+const bar     = document.getElementById('cylBar');
+const flatGrid= document.getElementById('cylFlat');
+
+let cylPaused = false;   // true while the lightbox is open → cylinder stops rendering (scroll is locked, so nothing moves/corrupts)
+let openLb = ()=>{};     // assigned by the lightbox IIFE below
+
+/* build the fallback gallery markup (also used if WebGL fails) — each look opens the lightbox */
+IMAGES.forEach((src,i)=>{ const f=document.createElement('figure'); f.style.cursor='pointer';
+  const im=document.createElement('img'); im.src=src; im.loading='lazy'; im.decoding='async';
+  im.alt=(CAPTIONS[i]?CAPTIONS[i].k+' — '+CAPTIONS[i].l:'NYXA look '+(i+1)); im.width=1024; im.height=1024;
+  const cap=document.createElement('figcaption'); cap.textContent=(CAPTIONS[i]?CAPTIONS[i].k:'');
+  f.appendChild(im); f.appendChild(cap); f.addEventListener('click',()=>openLb(i)); flatGrid.appendChild(f); });
+
+function fallback(){ section.classList.add('is-flat'); }
+
+/* ---------- LIGHTBOX — view each look properly; independent of WebGL ---------- */
+(function lightbox(){
+  const lb=document.getElementById('lb'); if(!lb) return;
+  const view=document.getElementById('lbView'), track=document.getElementById('lbTrack'),
+        lbK=document.getElementById('lbK'), lbL=document.getElementById('lbL'), lbIdx=document.getElementById('lbIdx'),
+        lbThumbs=document.getElementById('lbThumbs'), lbPrev=document.getElementById('lbPrev'),
+        lbNext=document.getElementById('lbNext'), lbClose=document.getElementById('lbClose'),
+        lbCap=lb.querySelector('.lb__cap');
+  const N=LB_IMAGES.length; let cur=0, preloaded=false, capT;
+  let down=false, startX=0, baseX=0, dragged=false;   /* drag state (declared before slide handlers use it) */
+
+  /* full-height slides (the horizontal track) + the bottom thumbnail filmstrip */
+  const slides=LB_IMAGES.map((src,i)=>{ const f=document.createElement('figure'); f.className='lb__slide'; f.style.margin='0';
+    const im=document.createElement('img'); im.src=src; im.alt=(CAPTIONS[i]?CAPTIONS[i].k:'Look '+(i+1)); im.draggable=false;
+    f.appendChild(im); f.addEventListener('click',()=>{ if(!dragged) go(i); }); track.appendChild(f); return f; });
+  const thumbs=LB_IMAGES.map((src,i)=>{ const b=document.createElement('button'); b.className='lb__thumb'; b.type='button';
+    b.setAttribute('aria-label','Look '+(i+1)); const im=document.createElement('img'); im.src=src; im.loading='lazy'; im.alt='';
+    b.appendChild(im); b.addEventListener('click',()=>go(i)); lbThumbs.appendChild(b); return b; });
+
+  const trackX=()=>{ const m=/translateX\(([-0-9.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; };
+  function centerX(i){ const s=slides[i]; return Math.round(view.clientWidth/2 - (s.offsetLeft + s.offsetWidth/2)); }
+  function setX(x,anim){ if(!anim) track.classList.add('no-anim'); track.style.transform='translateX('+x+'px)';
+    if(!anim){ void track.offsetWidth; track.classList.remove('no-anim'); } }
+  function nearest(){ const x=trackX(), vc=view.clientWidth/2; let best=0, bd=1e9;
+    slides.forEach((s,j)=>{ const c=s.offsetLeft+s.offsetWidth/2+x, d=Math.abs(c-vc); if(d<bd){bd=d;best=j;} }); return best; }
+
+  /* go = the SLIDE motion: track translateX eased to centre look i */
+  function go(i,instant){ cur=(i%N+N)%N;
+    setX(centerX(cur), !instant);
+    slides.forEach((s,j)=>s.classList.toggle('is-on',j===cur));
+    thumbs.forEach((t,j)=>t.classList.toggle('is-on',j===cur));
+    lbIdx.textContent=String(cur+1).padStart(2,'0');
+    const c=CAPTIONS[cur]||{k:'',l:''};
+    if(instant){ lbK.textContent=c.k; lbL.textContent=c.l; }
+    else { lbCap.classList.add('is-swap'); clearTimeout(capT); capT=setTimeout(()=>{ lbK.textContent=c.k; lbL.textContent=c.l; lbCap.classList.remove('is-swap'); },140); }
+    const a=thumbs[cur]; if(a&&a.scrollIntoView) try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(_){}
+  }
+
+  /* drag / swipe to slide — capture ONLY once a real drag begins, so plain CLICKS on the
+     arrows / slides / thumbs still fire (eager setPointerCapture on pointerdown ate the clicks) */
+  let ptrId=null;
+  view.addEventListener('pointerdown',e=>{ if(e.button) return; down=true; dragged=false; startX=e.clientX; baseX=trackX(); ptrId=e.pointerId; });
+  view.addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-startX;
+    if(!dragged){ if(Math.abs(dx)<=5) return; dragged=true; view.classList.add('is-drag'); track.classList.add('no-anim'); try{view.setPointerCapture(ptrId);}catch(_){} }
+    track.style.transform='translateX('+(baseX+dx)+'px)'; });
+  function release(){ if(!down) return; down=false;
+    if(dragged){ view.classList.remove('is-drag'); track.classList.remove('no-anim'); try{view.releasePointerCapture(ptrId);}catch(_){} go(nearest()); } }
+  view.addEventListener('pointerup',release); view.addEventListener('pointercancel',release);
+
+  function close(){ lb.classList.remove('is-open'); lb.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; cylPaused=false; }
+  openLb=function(i){ if(!preloaded){ preloaded=true; LB_IMAGES.forEach(s=>{ const im=new Image(); im.src=s; }); }
+    go(i||0,true); lb.classList.add('is-open'); lb.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; cylPaused=true; };
+  lbClose.addEventListener('click',close);
+  lbPrev.addEventListener('click',()=>go(cur-1));
+  lbNext.addEventListener('click',()=>go(cur+1));
+  window.addEventListener('keydown',e=>{ if(!lb.classList.contains('is-open')) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowRight') go(cur+1); else if(e.key==='ArrowLeft') go(cur-1); });
+  window.addEventListener('resize',()=>{ if(lb.classList.contains('is-open')) go(cur,true); });
+  const va=document.getElementById('cylViewAll'); if(va) va.addEventListener('click',()=>openLb(0));
+  const m=(location.search||'').match(/[?&]lb=(\d+)/); if(m) openLb(parseInt(m[1],10)-1);   // deep-link: ?lb=6 opens look 6
+})();
+
+const forceFlat = /[?&]flat=1/.test(location.search||'');
+const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(forceFlat || reduce){ fallback(); }
+else {
+  /* lazy-init: pull OGL + the 12 atlas images only once the section is within ~1.5 screens,
+     so this section never weighs on the initial page load */
+  let started=false;
+  const startInit = async ()=>{ if(started) return; started=true;
+    removeEventListener('scroll', onCheck); removeEventListener('resize', onCheck);
+    try { const OGL = await import('ogl'); initCylinder(OGL); }
+    catch(err){ console.error('[cyl] init failed → fallback', err); fallback(); }
+  };
+  const onCheck = ()=>{ const r=section.getBoundingClientRect();
+    if(r.top < innerHeight*1.5 && r.bottom > -innerHeight*0.5) startInit(); };
+  addEventListener('scroll', onCheck, {passive:true});
+  addEventListener('resize', onCheck, {passive:true});
+  addEventListener('load', onCheck);
+  onCheck();   // also check immediately (inits a near-top section right after first paint)
+}
+
+function initCylinder(OGL){
+  const { Renderer, Camera, Transform, Texture, Program, Mesh, Geometry } = OGL;
+  const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger, CustomEase = window.CustomEase;
+  if(!gsap || !ScrollTrigger || !CustomEase) throw new Error('GSAP not loaded');
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  CustomEase.create('cinematicSilk',  '0.45,0.05,0.55,0.95');
+  CustomEase.create('cinematicSmooth','0.25,0.1,0.25,1');
+  CustomEase.create('cinematicFlow',  '0.33,0,0.2,1');
+  CustomEase.create('cinematicLinear','0.4,0,0.6,1');
+
+  const isMobile = innerWidth < 768, isTablet = innerWidth>=768 && innerWidth<1024;
+  const cylinderConfig = { radius:isMobile?2.2:2.5, height:isMobile?1.2:2, radialSegments:64, heightSegments:1 };
+  const particleConfig = { numParticles:12, particleRadius:3.3, segments:20, angleSpan:0.3 };
+  const imageConfig = { width:1024, height:1024 };
+  const SPIN = 9.0;             // calmer spin (Hormozi: clarity beats motion) so each occasion reads clearly
+
+  const W = ()=>pin.clientWidth || innerWidth;
+  const H = ()=>pin.clientHeight || innerHeight;
+
+  const renderer = new Renderer({ canvas, width:W(), height:H(), dpr:Math.min(devicePixelRatio,2), alpha:true, antialias:true });
+  const gl = renderer.gl;
+  gl.clearColor(1,1,1,1);        // WHITE background (no grey)
+  gl.disable(gl.CULL_FACE);
+  canvas.addEventListener('click', ()=>openLb(0));   // click the cylinder → open the looks
+
+  const fov  = isMobile?50:45;
+  const camZ = isMobile?7:(isTablet?7:7.5);   // pulled back so the DEFAULT reads as a cinematic ROLL of frames (not 1–2 flat zoomed-in photos); the big drum still fills the width
+  const camera = new Camera(gl, { fov, aspect:W()/H() });
+  camera.position.set(0,0,camZ);
+
+  const scene = new Transform();
+  const geometry = createCylinderGeometry(gl, cylinderConfig);
+  const maxRadius = isMobile?1.8:(isTablet?2.7:3.1);   // bigger drum on desktop/tablet to fill the width
+  const cylinderScale = maxRadius / cylinderConfig.radius;
+
+  /* atlas */
+  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const safeLimit = isMobile?2048:Math.min(maxTex,8192);
+  const atlas = document.createElement('canvas');
+  const ctx = atlas.getContext('2d',{alpha:false});
+  const n = IMAGES.length;
+  const totalW = imageConfig.width*n;
+  const sc = Math.min(1, safeLimit/totalW);
+  atlas.width  = Math.floor(totalW*sc);
+  atlas.height = Math.floor(imageConfig.height*sc);
+
+  let cylinder=null, tl=null;
+  const camAnim = { x:0, y:0, z:camZ };
+  const particles=[];
+  let lastRot=0, vel=0, mom=0, ticking=false;
+
+  /* load images → build */
+  let loaded=0; const els=[];
+  IMAGES.forEach((src,i)=>{ const im=new Image(); im.crossOrigin='anonymous';
+    im.onload=()=>{ els[i]=im; if(++loaded===n) build(); };
+    im.onerror=()=>{ console.error('[cyl] image failed', src); fallback(); };
+    im.src=src;
+  });
+
+  function build(){
+    els.forEach((im,i)=>{ const x0=Math.floor((i/n)*atlas.width), x1=Math.floor(((i+1)/n)*atlas.width);
+      drawImageCover(ctx, im, x0, 0, x1-x0, atlas.height); });
+
+    const texture = new Texture(gl, { wrapS:gl.CLAMP_TO_EDGE, wrapT:gl.CLAMP_TO_EDGE, minFilter:gl.LINEAR, magFilter:gl.LINEAR, generateMipmaps:false });
+    texture.image = atlas; texture.needsUpdate = true;
+
+    const program = new Program(gl, { vertex:CYL_VERT, fragment:CYL_FRAG,
+      uniforms:{ tMap:{value:texture}, uDarkness:{value:0.0} }, cullFace:null });
+
+    cylinder = new Mesh(gl, { geometry, program });
+    cylinder.setParent(scene);
+    cylinder.rotation.y = 0.5;
+    cylinder.scale.set(cylinderScale, cylinderScale, cylinderScale);
+
+    for(let i=0;i<particleConfig.numParticles;i++){
+      const { geometry:lg, userData } = createParticleGeometry(gl, particleConfig, i, cylinderConfig.height);
+      const lp = new Program(gl, { vertex:PART_VERT, fragment:PART_FRAG,
+        uniforms:{ uColor:{value:[0.478,0.133,0.220]}, uOpacity:{value:0.0} }, transparent:true, depthTest:true });
+      const p = new Mesh(gl, { geometry:lg, program:lp, mode:gl.LINE_STRIP });
+      p.userData = userData; p.setParent(scene); particles.push(p);
+    }
+
+    /* cinematic camera dolly + spin (faithful to the reference timeline) */
+    tl = gsap.timeline({ scrollTrigger:{ trigger:section, start:'top top', end:'bottom bottom', scrub:1,
+      onUpdate:self=>{ if(bar) bar.style.width=(self.progress*100).toFixed(2)+'%'; } } });
+    /* flatter vertical path so the band fills the frame throughout (less empty space above/below) */
+    tl.to(camAnim,{ x:0,   y:0,    z:camZ, duration:1,   ease:'cinematicSilk'  })
+      .to(camAnim,{ x:0,   y:1.4,  z:4.6,  duration:1,   ease:'cinematicFlow'  })
+      .to(camAnim,{ x:1.3, y:0.6,  z:2.3,  duration:2,   ease:'cinematicLinear'})
+      .to(camAnim,{ x:0.5, y:0,    z:0.9,  duration:3.5, ease:'power1.inOut'   })
+      .to(camAnim,{ x:-3,  y:-0.5, z:camZ, duration:1,   ease:'cinematicSmooth'});
+    tl.to(cylinder.rotation,{ y:'+='+SPIN, duration:8.5, ease:'none' }, 0);
+
+    /* text beats fade in/out across quarters of the scroll */
+    texts.forEach((el,i)=>{ const seg=100/texts.length, s=i*seg, e=(i+1)*seg;
+      gsap.timeline({ scrollTrigger:{ trigger:section, start:`${s}% top`, end:`${e}% top`, scrub:0.8 } })
+        .fromTo(el,{opacity:0},{opacity:1,duration:0.2,ease:'cinematicSmooth'})
+        .to(el,{opacity:1,duration:0.6,ease:'none'})
+        .to(el,{opacity:0,duration:0.2,ease:'cinematicSmooth'});
+    });
+
+    window.addEventListener('resize', onResize, {passive:true});
+    onResize();
+    renderFrame();   // synchronous first frame (so the cylinder is visible even before rAF / for capture)
+    section.classList.add('is-ready');   // fade the canvas in once the first frame is painted
+
+    /* run rAF only while the section is near the viewport */
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) wake(); else ticking=false; }),
+        {rootMargin:'30% 0px 30% 0px'}).observe(section);
+    } else wake();
+
+    /* debug: ?t=0..1 freezes the journey at a position (no scroll needed) */
+    const tp=(location.search||'').match(/[?&]t=([0-9.]+)/);
+    if(tp){ const v=Math.max(0,Math.min(1,parseFloat(tp[1])));
+      ScrollTrigger.getAll().forEach(st=>st.disable(false));
+      tl.progress(v); texts.forEach((el,i)=>{ const seg=1/texts.length; const local=Math.max(0,Math.min(1,(v-i*seg)/seg));
+        el.style.opacity = (v>=i*seg && v<(i+1)*seg) ? (local<0.2?local/0.2:local>0.8?(1-local)/0.2:1) : 0; });
+      renderFrame();
+    }
+  }
+
+  function renderFrame(){
+    camera.position.set(camAnim.x, camAnim.y, camAnim.z);
+    camera.lookAt([0,0,0]);
+    if(cylinder){
+      const cr=cylinder.rotation.y; vel=cr-lastRot; lastRot=cr;
+      mom=mom*0.92 + vel*0.15;
+      const speed=Math.abs(vel)*100, rotating=Math.abs(vel)>0.0001;
+      for(const p of particles){ const u=p.userData;
+        const tgt=rotating?Math.min(speed*3,0.95):0, cur=p.program.uniforms.uOpacity.value;
+        p.program.uniforms.uOpacity.value = cur + (tgt-cur)*0.15;
+        if(rotating){ const off=vel*u.speed*1.5; u.baseAngle+=off;
+          const seg=particleConfig.segments, pos=p.geometry.attributes.position.data;
+          for(let j=0;j<=seg;j++){ const t=j/seg, a=u.baseAngle+u.angleSpan*t;
+            pos[j*3]=Math.cos(a)*u.radius; pos[j*3+1]=u.baseY; pos[j*3+2]=Math.sin(a)*u.radius; }
+          p.geometry.attributes.position.needsUpdate=true; }
+      }
+    }
+    renderer.render({ scene, camera });
+  }
+  function loop(){ if(!ticking) return; if(!cylPaused) renderFrame(); requestAnimationFrame(loop); }
+  function wake(){ if(!ticking){ ticking=true; requestAnimationFrame(loop); } }
+
+  let rz;
+  function onResize(){ clearTimeout(rz); rz=setTimeout(()=>{
+    renderer.setSize(W(),H());
+    camera.perspective({ fov:(innerWidth<768?50:45), aspect:W()/H() });
+    renderFrame();
+  }, 120); }
+
+  /* ---- geometry & helpers (ported from the reference) ---- */
+  function createCylinderGeometry(gl, c){
+    const { radius, height, radialSegments, heightSegments } = c;
+    const positions=[], uvs=[], indices=[];
+    for(let y=0;y<=heightSegments;y++){ const v=y/heightSegments, yPos=(v-0.5)*height;
+      for(let x=0;x<=radialSegments;x++){ const u=x/radialSegments, theta=u*Math.PI*2;
+        positions.push(Math.cos(theta)*radius, yPos, Math.sin(theta)*radius); uvs.push(1-u, 1-v); } }
+    for(let y=0;y<heightSegments;y++){ for(let x=0;x<radialSegments;x++){
+      const a=y*(radialSegments+1)+x, b=a+radialSegments+1, cc=a+1, d=b+1;
+      indices.push(a,b,cc); indices.push(b,d,cc); } }
+    return new Geometry(gl, { position:{size:3,data:new Float32Array(positions)},
+      uv:{size:2,data:new Float32Array(uvs)}, index:{data:new Uint16Array(indices)} });
+  }
+  function createParticleGeometry(gl, c, index, height){
+    const { numParticles, particleRadius, segments, angleSpan } = c;
+    const lp=[]; const startAngle=(index/numParticles)*Math.PI*2;
+    const isTop=index<numParticles/2;
+    const yPos = isTop ? height*0.7 + Math.random()*height*0.3 : -height*1.0 + Math.random()*height*0.3;
+    for(let j=0;j<=segments;j++){ const t=j/segments, a=startAngle+angleSpan*t;
+      lp.push(Math.cos(a)*particleRadius, yPos, Math.sin(a)*particleRadius); }
+    return { geometry:new Geometry(gl,{position:{size:3,data:new Float32Array(lp)}}),
+      userData:{ baseAngle:startAngle, angleSpan, baseY:yPos, speed:0.5+Math.random()*1.0, radius:particleRadius } };
+  }
+  function drawImageCover(ctx, img, x, y, w, h){
+    const ir=img.naturalWidth/img.naturalHeight, cr=w/h;
+    let sx=0, sy=0, sw=img.naturalWidth, sh=img.naturalHeight;
+    if(ir>cr){ sw=img.naturalHeight*cr; sx=(img.naturalWidth-sw)/2; }
+    else     { sh=img.naturalWidth/cr;  sy=(img.naturalHeight-sh)/2; }
+    ctx.save(); ctx.translate(x, y+h); ctx.scale(1,-1);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h); ctx.restore();
+  }
+}
+
+/* ---- shaders ---- */
+const CYL_VERT = `
+  attribute vec2 uv; attribute vec3 position;
+  uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix;
+  varying vec2 vUv;
+  void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
+const CYL_FRAG = `
+  precision highp float;
+  uniform sampler2D tMap; uniform float uDarkness;
+  varying vec2 vUv;
+  void main(){
+    vec4 tex = texture2D(tMap, vUv);
+    tex.rgb = (tex.rgb - 0.5) * 1.06 + 0.5;   /* gentle contrast so product reads on white, whites stay white */
+    /* the cylinder is double-sided (so the camera can dive inside); on white, fade the FAR wall
+       toward the background so its mirrored images recede instead of clashing with the front wall */
+    if(!gl_FrontFacing){ tex.rgb = mix(tex.rgb, vec3(1.0), 0.42); }
+    tex.rgb *= (1.0 - uDarkness);
+    gl_FragColor = tex;
+  }`;
+const PART_VERT = `
+  attribute vec3 position;
+  uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix;
+  void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
+const PART_FRAG = `
+  precision highp float;
+  uniform vec3 uColor; uniform float uOpacity;
+  void main(){ gl_FragColor=vec4(uColor, uOpacity); }`;
+</script>
+</body>
+</html>

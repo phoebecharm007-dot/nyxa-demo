@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookbook — PROJECT NYXA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Chivo+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/nyxa.css">
+<style>
+  .lb-row{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:14px}
+  .lb-row figure{position:relative;overflow:hidden;background:var(--paper-3);aspect-ratio:4/5}
+  .lb-row figure.tall{aspect-ratio:3/4}
+  .lb-row figure.wide{aspect-ratio:16/10}
+  .lb-row figure img{width:100%;height:118%;object-fit:cover;will-change:transform}
+  .lb-row figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(12,12,14,.5);padding:6px 10px;backdrop-filter:blur(4px)}
+  @media(min-width:880px){
+    .lb-row.two{grid-template-columns:1fr 1fr}
+    .lb-row.offset{grid-template-columns:1fr 1fr;align-items:start}
+    .lb-row.offset figure:nth-child(2){margin-top:64px}
+  }
+</style>
+</head>
+<body data-page="lookbook">
+<div id="site-header"></div>
+<main class="shell wrap">
+  <header class="page-hero" style="padding-bottom:24px">
+    <p class="kicker reveal">After dark · Drop 01</p>
+    <h1 class="display h-xl reveal" data-d="1">Nocturne</h1>
+    <p class="lead reveal" data-d="2" style="margin-top:14px">The world the gear lives in. Shot for the floor, the booth, the night.</p>
+  </header>
+
+  <div class="lb-row">
+    <figure class="wide reveal"><img data-parallax data-speed="-2" src="assets/img/figures/fig7.png" alt=""><figcaption>Nocturne / 01 — the booth</figcaption></figure>
+  </div>
+  <div class="lb-row offset">
+    <figure class="tall reveal"><img data-parallax data-speed="-2" src="assets/img/figures/fig1.png" alt=""><figcaption>After dark / 02</figcaption></figure>
+    <figure class="tall reveal" data-d="1"><img data-parallax data-speed="-2" src="assets/img/figures/fig2.png" alt=""><figcaption>After dark / 03</figcaption></figure>
+  </div>
+  <div class="lb-row two">
+    <figure class="reveal"><img data-parallax data-speed="-2" src="assets/img/figures/fig4.png" alt=""><figcaption>Diner / 04</figcaption></figure>
+    <figure class="reveal" data-d="1"><img data-parallax data-speed="-2" src="assets/img/figures/fig3.png" alt=""><figcaption>Street / 05</figcaption></figure>
+  </div>
+  <div class="lb-row">
+    <figure class="wide reveal"><img data-parallax data-speed="-2" src="assets/img/figures/fig5.png" alt=""><figcaption>Chariot of dark horses / 06</figcaption></figure>
+  </div>
+
+  <section class="pad center reveal">
+    <h2 class="display h-md">Wear the night.</h2>
+    <a href="shop.html" class="btn btn--solid" style="margin-top:18px">Shop the drop</a>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/nyxa.js"></script>
+</body>
+</html>
